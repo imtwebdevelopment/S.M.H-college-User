@@ -1,4 +1,4 @@
-import { ArrowLeft, Briefcase, CheckCircle2, FileDown, GraduationCap, Mail, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Briefcase, CheckCircle2, FileDown, GraduationCap, Mail, Phone, ShieldCheck } from '../components/Icons'
 import { Link, useParams } from 'react-router-dom'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'
 import { FaqAccordion } from '../components/FaqAccordion'

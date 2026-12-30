@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, FileDown, Scale, Search, X } from 'lucide-react'
+import { ArrowRight, Check, FileDown, Scale, Search, X } from '../components/Icons'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'

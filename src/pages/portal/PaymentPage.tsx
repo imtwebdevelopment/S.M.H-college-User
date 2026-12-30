@@ -1,4 +1,4 @@
-import { CheckCircle2, Printer, RefreshCw, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, Printer, RefreshCw, ShieldCheck } from '../../components/Icons'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Stepper } from '../../components/Stepper'

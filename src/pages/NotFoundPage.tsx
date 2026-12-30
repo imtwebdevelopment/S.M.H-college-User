@@ -1,4 +1,4 @@
-import { Compass } from 'lucide-react'
+import { Compass } from '../components/Icons'
 import { Link } from 'react-router-dom'
 import { MESSAGES } from '../data/siteData'
 import { usePageMeta } from '../hooks/usePageMeta'

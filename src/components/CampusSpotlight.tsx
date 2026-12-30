@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from './Icons'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CAMPUS_SPOTLIGHTS } from '../data/siteData'

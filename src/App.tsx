@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { IconContext } from './components/Icons'
 import { PageLoader } from './components/PageLoader'
 import { PortalLayout } from './components/PortalLayout'
 import { ApplyGate, ProtectedRoute } from './components/ProtectedRoute'
@@ -63,7 +64,8 @@ const RegisterPage = lazy(() =>
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <IconContext.Provider value={{ weight: 'duotone' }}>
+      <MotionConfig reducedMotion="user">
       <PortalProvider>
         <BrowserRouter>
           <Suspense fallback={<PageLoader />}>
@@ -141,5 +143,6 @@ export default function App() {
         </BrowserRouter>
       </PortalProvider>
     </MotionConfig>
+    </IconContext.Provider>
   )
 }

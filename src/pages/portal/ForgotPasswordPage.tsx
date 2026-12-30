@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2 } from '../../components/Icons'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { usePortal } from '../../context/PortalContext'

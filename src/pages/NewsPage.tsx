@@ -1,4 +1,4 @@
-import { Calendar, Newspaper } from 'lucide-react'
+import { Calendar, Newspaper } from '../components/Icons'
 import { useMemo, useState } from 'react'
 import { EditorialMedia } from '../components/EditorialMedia'
 import { Reveal3D, TiltCard3D } from '../components/Motion3D'

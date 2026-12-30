@@ -1,4 +1,4 @@
-import { ShieldAlert } from 'lucide-react'
+import { ShieldAlert } from '../components/Icons'
 import { Link } from 'react-router-dom'
 import { EditorialMedia } from '../components/EditorialMedia'
 import { Reveal3D, TiltCard3D } from '../components/Motion3D'

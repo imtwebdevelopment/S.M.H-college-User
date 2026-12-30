@@ -1,4 +1,4 @@
-import { Save, Upload } from 'lucide-react'
+import { Save, Upload } from '../../components/Icons'
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Stepper } from '../../components/Stepper'

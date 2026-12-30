@@ -1,4 +1,4 @@
-import { ArrowUp, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUp, MessageCircle, Phone } from './Icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { SITE } from '../data/siteData'

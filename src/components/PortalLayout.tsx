@@ -1,4 +1,4 @@
-import { ArrowLeft, HelpCircle, LogOut, WifiOff } from 'lucide-react'
+import { ArrowLeft, HelpCircle, LogOut, WifiOff } from './Icons'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { usePortal } from '../context/PortalContext'

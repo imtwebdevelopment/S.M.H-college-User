@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Building2, FileText, HelpCircle, Search, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Building2, FileText, HelpCircle, Search, X } from './Icons'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { COLLEGES, COURSES, FAQS } from '../data/siteData'

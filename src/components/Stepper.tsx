@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from './Icons'
 import { ADMISSION_STEPS } from '../data/siteData'
 
 interface StepperProps {
@@ -61,7 +61,7 @@ export function Stepper({
               }`}
             >
               {isDone && highlightCurrent ? (
-                <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                <Check className="h-4 w-4" weight="bold" aria-hidden="true" />
               ) : (
                 step.number
               )}

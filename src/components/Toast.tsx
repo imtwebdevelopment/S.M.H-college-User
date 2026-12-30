@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Info, X } from './Icons'
 import { usePortal } from '../context/PortalContext'
 
 export function ToastRegion() {

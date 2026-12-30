@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from '../components/Icons'
 import { useState, type FormEvent } from 'react'
 import { FaqAccordion } from '../components/FaqAccordion'
 import { Reveal3D } from '../components/Motion3D'

@@ -9,12 +9,13 @@ import {
   Quote,
   ShieldCheck,
   Stethoscope,
-} from 'lucide-react'
+} from '../components/Icons'
 import { Link } from 'react-router-dom'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { CampusSpotlight } from '../components/CampusSpotlight'
 import { CourseFinder } from '../components/CourseFinder'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'
+import { IconBadge } from '../components/IconBadge'
 import {
   HeroParallaxStage,
   Reveal3D,
@@ -405,9 +406,9 @@ export function HomePage() {
                 />
                 <div className="glass-light mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-deep-teal text-amber">
+                    <IconBadge tone="deep" size="md">
                       <Award className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    </IconBadge>
                     <div>
                       <p className="font-ui text-sm font-semibold text-deep-teal">
                         Practice-first learning
@@ -436,9 +437,9 @@ export function HomePage() {
                     />
                     <div className="p-6">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-teal">
+                        <IconBadge tone="teal" size="md">
                           <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
+                        </IconBadge>
                         <div>
                           <h3 className="font-ui text-[17px] font-semibold text-deep-teal leading-tight">
                             {item.title}

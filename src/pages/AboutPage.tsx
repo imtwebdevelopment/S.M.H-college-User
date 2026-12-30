@@ -1,6 +1,7 @@
-import { Award, Compass, Heart, Users } from 'lucide-react'
+import { Award, Compass, Heart, Users } from '../components/Icons'
 import { Link } from 'react-router-dom'
 import { EditorialMedia } from '../components/EditorialMedia'
+import { IconBadge } from '../components/IconBadge'
 import { Reveal3D, ScrollTilt3D, TiltCard3D } from '../components/Motion3D'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -111,10 +112,10 @@ export function AboutPage() {
               return (
                 <Reveal3D key={val.name} delay={idx * 0.07}>
                   <TiltCard3D maxTilt={7}>
-                    <div className="card-smh h-full p-6 shadow-sm">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-teal">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
+                    <div className="card-smh group h-full p-6 shadow-sm">
+                      <IconBadge tone={idx % 2 === 0 ? 'teal' : 'amber'} size="lg">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </IconBadge>
                       <h3 className="mt-4 font-ui text-[18px] font-semibold text-deep-teal">
                         {val.name}
                       </h3>

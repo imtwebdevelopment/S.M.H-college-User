@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, GraduationCap } from 'lucide-react'
+import { ArrowRight, GraduationCap } from './Icons'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COLLEGES, COURSES, ELIGIBILITY_PATHS } from '../data/siteData'

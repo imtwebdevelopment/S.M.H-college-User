@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Clock, Upload } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Clock, Upload } from '../../components/Icons'
 import { useState, type ChangeEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Stepper } from '../../components/Stepper'
