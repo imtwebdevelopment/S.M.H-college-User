@@ -1,4 +1,4 @@
-import { FileEdit, Menu, MessageCircle, Phone, Search, WifiOff, X } from './Icons'
+import { ArrowRight, ChevronDown, FileEdit, Mail, Menu, MessageCircle, Phone, Search, WifiOff, X } from './Icons'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { usePortal } from '../context/PortalContext'
@@ -22,6 +22,7 @@ const NAV_LINKS = [
 export function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [coursesMenuOpen, setCoursesMenuOpen] = useState(false)
   const { isOffline, isAuthenticated } = usePortal()
   const location = useLocation()
 
@@ -85,22 +86,90 @@ export function PublicLayout() {
             aria-label="Primary navigation"
             className="hidden lg:flex shrink-0 items-center gap-0.5 xl:gap-1"
           >
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `shrink-0 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 font-ui text-[13.5px] xl:text-[14px] font-medium transition-colors ${
-                    isActive
-                      ? 'bg-mint text-deep-teal'
-                      : 'text-ink/85 hover:bg-mint-soft hover:text-deep-teal'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {NAV_LINKS.map((item) =>
+              item.to === '/courses' ? (
+                <div
+                  key={item.to}
+                  className="relative"
+                  onMouseEnter={() => setCoursesMenuOpen(true)}
+                  onMouseLeave={() => setCoursesMenuOpen(false)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={coursesMenuOpen}
+                    onClick={() => setCoursesMenuOpen((o) => !o)}
+                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 font-ui text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer ${
+                      location.pathname.startsWith('/courses') ||
+                      location.pathname.startsWith('/colleges')
+                        ? 'bg-mint text-deep-teal'
+                        : 'text-ink/85 hover:bg-mint-soft hover:text-deep-teal'
+                    }`}
+                  >
+                    <span>Courses</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        coursesMenuOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {coursesMenuOpen && (
+                    <div className="animate-fade-in absolute left-0 top-full pt-2 z-50 w-[330px]">
+                      <div className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-2xl">
+                        {COLLEGES.map((col) => (
+                          <Link
+                            key={col.slug}
+                            to={`/colleges/${col.slug}`}
+                            onClick={() => setCoursesMenuOpen(false)}
+                            className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-mint-soft"
+                          >
+                            <span
+                              className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: col.accentHex }}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0">
+                              <p className="font-ui text-[13.5px] font-semibold text-deep-teal leading-snug">
+                                {col.name}
+                              </p>
+                              <p className="text-xs text-muted">
+                                {col.courseCodes.join(' · ')}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                        <div className="mt-1 border-t border-line pt-1">
+                          <Link
+                            to="/courses"
+                            onClick={() => setCoursesMenuOpen(false)}
+                            className="flex items-center justify-between rounded-xl px-3 py-2 font-ui text-xs font-semibold text-teal hover:bg-mint-soft"
+                          >
+                            <span>View &amp; compare all 6 courses</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `shrink-0 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 font-ui text-[13.5px] xl:text-[14px] font-medium transition-colors ${
+                      isActive
+                        ? 'bg-mint text-deep-teal'
+                        : 'text-ink/85 hover:bg-mint-soft hover:text-deep-teal'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              )
+            )}
           </nav>
 
           <div className="hidden lg:flex shrink-0 items-center gap-2 whitespace-nowrap">
@@ -211,6 +280,33 @@ export function PublicLayout() {
       <main id="main-content" className="flex-1 pb-[84px] md:pb-0">
         <Outlet />
       </main>
+
+      {/* Quick Admissions Helpline Band above footer */}
+      <section className="no-print border-t border-teal/15 bg-teal text-white">
+        <div className="container-smh py-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="font-ui text-xs font-semibold uppercase tracking-wider text-amber">
+              Admissions Helpline
+            </p>
+            <p className="text-sm text-mint/90">
+              Speak directly with our counselling desk for eligibility, intakes and campus visits.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-ui">
+            <a href={`tel:${SITE.primaryPhoneTel}`} className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-amber">
+              <Phone className="h-4 w-4 text-amber" aria-hidden="true" />
+              {SITE.primaryPhone}
+            </a>
+            <a href={`tel:${SITE.secondaryPhoneTel}`} className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-amber">
+              {SITE.secondaryPhone}
+            </a>
+            <a href={`mailto:${SITE.emailDisplay}`} className="inline-flex items-center gap-1.5 text-mint/90 hover:text-amber">
+              <Mail className="h-4 w-4 text-amber" aria-hidden="true" />
+              {SITE.emailDisplay}
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Deep teal footer */}
       <footer className="no-print bg-deep-teal text-mint">

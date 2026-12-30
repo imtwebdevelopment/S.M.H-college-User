@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, FileDown, Scale, Search, X } from '../components/Icons'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BrochureModal } from '../components/BrochureModal'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'
 import { Reveal3D, TiltCard3D } from '../components/Motion3D'
 import { usePortal } from '../context/PortalContext'
@@ -26,6 +27,7 @@ export function CoursesPage() {
   const [levelFilter, setLevelFilter] = useState<'all' | 'UG' | 'PG' | 'Diploma'>('all')
   const [compareCodes, setCompareCodes] = useState<string[]>([])
   const [compareOpen, setCompareOpen] = useState(false)
+  const [brochureOpen, setBrochureOpen] = useState(false)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -79,16 +81,11 @@ export function CoursesPage() {
           </div>
           <button
             type="button"
-            onClick={() =>
-              notify(
-                'Prospectus PDF download will be enabled once final approved orders and fees are confirmed.',
-                'info'
-              )
-            }
+            onClick={() => setBrochureOpen(true)}
             className="btn-secondary-light w-fit shrink-0 backdrop-blur-sm"
           >
             <FileDown className="h-4 w-4" aria-hidden="true" />
-            Download prospectus [draft]
+            Download prospectus
           </button>
         </div>
       </section>
@@ -498,6 +495,8 @@ export function CoursesPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <BrochureModal open={brochureOpen} onClose={() => setBrochureOpen(false)} />
     </div>
   )
 }

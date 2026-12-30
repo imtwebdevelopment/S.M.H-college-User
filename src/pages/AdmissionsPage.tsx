@@ -1,17 +1,20 @@
-import { CalendarDays, CheckSquare, ClipboardList, FileText } from '../components/Icons'
+import { CalendarDays, ClipboardList, FileText } from '../components/Icons'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CallbackModal } from '../components/CallbackModal'
+import { DocChecklistTracker } from '../components/DocChecklistTracker'
 import { FaqAccordion } from '../components/FaqAccordion'
 import { Reveal3D, ScrollTilt3D } from '../components/Motion3D'
 import { Stepper } from '../components/Stepper'
 import {
   ADMISSION_STEPS,
-  DOCUMENTS_LIST,
   FAQS,
   IMPORTANT_DATES_FEES,
 } from '../data/siteData'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export function AdmissionsPage() {
+  const [callbackOpen, setCallbackOpen] = useState(false)
   usePageMeta(
     'Admissions',
     'How to apply to SMH Colleges, eligibility overview, documents checklist, important dates and fees.'
@@ -36,6 +39,13 @@ export function AdmissionsPage() {
             <Link to="/apply" className="btn-primary px-6">
               Start application
             </Link>
+            <button
+              type="button"
+              onClick={() => setCallbackOpen(true)}
+              className="btn-secondary-light backdrop-blur-sm"
+            >
+              Request call-back
+            </button>
             <Link to="/login" className="btn-secondary-light backdrop-blur-sm">
               Already registered? Log in
             </Link>
@@ -112,35 +122,9 @@ export function AdmissionsPage() {
 
           <div id="documents" className="lg:col-span-6">
             <Reveal3D delay={0.1}>
-              <h2>Documents to keep ready</h2>
-              <div className="mt-5 card-smh rounded-2xl p-6 shadow-sm">
-                <p className="mb-4 text-sm text-muted">
-                  Scanned copies in PDF or JPG format, up to [2] MB each.
-                </p>
-                <ul className="space-y-3">
-                  {DOCUMENTS_LIST.map((doc) => (
-                    <li key={doc.id} className="flex items-start gap-3">
-                      <CheckSquare
-                        className="mt-0.5 h-5 w-5 shrink-0 text-teal"
-                        aria-hidden="true"
-                      />
-                      <span className="text-[16px] text-ink">
-                        {doc.label}
-                        {!doc.required && (
-                          <span className="ml-1.5 text-sm text-muted">(if applicable)</span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 border-t border-line pt-4">
-                  <Link
-                    to="/courses"
-                    className="font-ui text-sm font-semibold text-teal hover:underline underline-offset-4"
-                  >
-                    Check eligibility by course →
-                  </Link>
-                </div>
+              <h2>Documents &amp; compliance guide</h2>
+              <div className="mt-5">
+                <DocChecklistTracker />
               </div>
             </Reveal3D>
           </div>
@@ -187,6 +171,8 @@ export function AdmissionsPage() {
           <FaqAccordion items={FAQS} />
         </Reveal3D>
       </section>
+
+      <CallbackModal open={callbackOpen} onClose={() => setCallbackOpen(false)} />
     </div>
   )
 }

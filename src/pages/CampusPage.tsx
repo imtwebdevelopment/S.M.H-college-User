@@ -1,4 +1,4 @@
-import { ShieldAlert } from '../components/Icons'
+import { Briefcase, CheckCircle2, ShieldAlert } from '../components/Icons'
 import { Link } from 'react-router-dom'
 import { EditorialMedia } from '../components/EditorialMedia'
 import { Reveal3D, TiltCard3D } from '../components/Motion3D'
@@ -59,7 +59,37 @@ export function CampusPage() {
           ))}
         </div>
 
-        <Reveal3D className="mt-14">
+        {/* Career & Clinical Readiness Support */}
+        <Reveal3D className="mt-12">
+          <div className="card-smh rounded-2xl p-6 md:p-8 shadow-sm">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint text-teal">
+                <Briefcase className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="text-[22px]">Career &amp; placement readiness</h2>
+                <p className="text-sm text-muted">
+                  Practical guidance preparing students for hospitals, clinics and diagnostic labs.
+                </p>
+              </div>
+            </div>
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {[
+                'CV / resume building and clinical interview preparation',
+                'Supervised clinical rotations and compulsory internship guidance',
+                'Guest lectures and practical workshops led by healthcare professionals',
+                'Communication, patient safety and professional ethics mentoring',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-[15px] text-ink">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal3D>
+
+        <Reveal3D className="mt-10">
           <div className="flex flex-col gap-4 rounded-2xl border border-teal/20 bg-mint p-6 md:flex-row md:items-center md:justify-between md:p-8">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-deep-teal text-amber">

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
+  FileDown,
   HeartHandshake,
   Microscope,
   Phone,
@@ -10,12 +11,15 @@ import {
   ShieldCheck,
   Stethoscope,
 } from '../components/Icons'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatedCounter } from '../components/AnimatedCounter'
+import { BrochureModal } from '../components/BrochureModal'
 import { CampusSpotlight } from '../components/CampusSpotlight'
 import { CourseFinder } from '../components/CourseFinder'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'
 import { IconBadge } from '../components/IconBadge'
+import { InlineEnquiryStrip } from '../components/InlineEnquiryStrip'
 import {
   HeroParallaxStage,
   Reveal3D,
@@ -46,6 +50,7 @@ const HIGHLIGHT_MEDIA: MediaVariant[] = ['skill-lab', 'clinical', 'library']
 const HIGHLIGHT_ICONS = [Microscope, Stethoscope, HeartHandshake]
 
 export function HomePage() {
+  const [brochureOpen, setBrochureOpen] = useState(false)
   usePageMeta(
     'Home',
     'SMH Colleges in Bidarahalli, Bengaluru — Physiotherapy (BPT, MPT), Allied Health Sciences (BMLS, BAOTT), Nursing (GNM) and Occupational Therapy (BOT).'
@@ -247,6 +252,13 @@ export function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Quick Inline Admission Enquiry Bar (MVM-inspired) */}
+      <section className="container-smh pt-8 md:pt-10">
+        <Reveal3D rotateX={8}>
+          <InlineEnquiryStrip />
+        </Reveal3D>
       </section>
 
       {/* Four colleges grid with real photos + interactive 3D tilt */}
@@ -532,6 +544,14 @@ export function HomePage() {
                   Apply now
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => setBrochureOpen(true)}
+                  className="btn-secondary-light px-6 py-3 backdrop-blur-sm"
+                >
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  Download prospectus
+                </button>
                 <Link to="/contact" className="btn-secondary-light px-6 py-3">
                   Talk to admissions
                 </Link>
@@ -540,6 +560,8 @@ export function HomePage() {
           </div>
         </Reveal3D>
       </section>
+
+      <BrochureModal open={brochureOpen} onClose={() => setBrochureOpen(false)} />
     </div>
   )
 }

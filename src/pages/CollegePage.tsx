@@ -1,9 +1,10 @@
 import { ArrowLeft, Briefcase, CheckCircle2, FileDown, GraduationCap, Mail, Phone, ShieldCheck } from '../components/Icons'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BrochureModal } from '../components/BrochureModal'
 import { EditorialMedia, type MediaVariant } from '../components/EditorialMedia'
 import { FaqAccordion } from '../components/FaqAccordion'
 import { Reveal3D, ScrollTilt3D, TiltCard3D } from '../components/Motion3D'
-import { usePortal } from '../context/PortalContext'
 import { COLLEGES, COURSES, type CollegeSlug } from '../data/siteData'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { NotFoundPage } from './NotFoundPage'
@@ -24,7 +25,7 @@ const COLLEGE_MEDIA_VARIANT: Record<CollegeSlug, MediaVariant> = {
 
 export function CollegePage() {
   const { slug } = useParams<{ slug: string }>()
-  const { notify } = usePortal()
+  const [brochureOpen, setBrochureOpen] = useState(false)
   const college = COLLEGES.find((c) => c.slug === slug)
 
   usePageMeta(
@@ -92,12 +93,7 @@ export function CollegePage() {
             </Link>
             <button
               type="button"
-              onClick={() =>
-                notify(
-                  'Course brochure PDF will be attached once official approvals and fee schedules are finalised.',
-                  'info'
-                )
-              }
+              onClick={() => setBrochureOpen(true)}
               className="btn-secondary-light backdrop-blur-sm"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -344,6 +340,12 @@ export function CollegePage() {
           <FaqAccordion items={college.faqs} />
         </Reveal3D>
       </section>
+
+      <BrochureModal
+        open={brochureOpen}
+        onClose={() => setBrochureOpen(false)}
+        college={college}
+      />
     </div>
   )
 }
