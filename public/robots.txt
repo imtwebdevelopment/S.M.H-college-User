@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /application
+Disallow: /payment
+Disallow: /documents
+Disallow: /admission-letter
+
+Sitemap: https://smhcollege.edu.in/sitemap.xml
