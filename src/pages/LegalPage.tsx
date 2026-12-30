@@ -16,7 +16,7 @@ export function LegalPage({ slug }: { slug: string }) {
   if (isFaqs) {
     return (
       <div className="animate-fade-in">
-        <section className="bg-teal py-12 text-white md:py-16">
+        <section className="bg-teal py-10 text-white md:py-12">
           <div className="container-smh">
             <span className="mb-4 block h-1 w-10 rounded-full bg-amber" aria-hidden="true" />
             <h1 className="font-serif text-white">Frequently asked questions</h1>
@@ -25,7 +25,7 @@ export function LegalPage({ slug }: { slug: string }) {
             </p>
           </div>
         </section>
-        <section className="container-smh max-w-3xl py-10 md:py-14">
+        <section className="container-smh max-w-5xl py-8 md:py-12">
           <FaqAccordion items={FAQS} />
         </section>
       </div>
@@ -36,7 +36,7 @@ export function LegalPage({ slug }: { slug: string }) {
 
   return (
     <div className="animate-fade-in">
-      <section className="bg-teal py-12 text-white md:py-16">
+      <section className="bg-teal py-10 text-white md:py-12">
         <div className="container-smh">
           <span className="mb-4 block h-1 w-10 rounded-full bg-amber" aria-hidden="true" />
           <h1 className="font-serif text-white">{page.title}</h1>
@@ -44,7 +44,7 @@ export function LegalPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="container-smh max-w-3xl py-10 md:py-14">
+      <section className="container-smh max-w-5xl py-8 md:py-12">
         <div className="card-smh divide-y divide-line p-6 md:p-10">
           {page.sections.map((section) => (
             <div key={section.heading} className="py-6 first:pt-0 last:pb-0">

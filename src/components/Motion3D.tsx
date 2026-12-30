@@ -188,7 +188,7 @@ export function HeroParallaxStage({
     <section
       ref={ref}
       style={{ perspective: '1400px' }}
-      className="relative overflow-hidden bg-deep-teal text-white min-h-[520px] sm:min-h-[580px] lg:min-h-[650px] flex items-center"
+      className="relative overflow-hidden bg-deep-teal text-white min-h-[460px] sm:min-h-[500px] lg:min-h-[520px] flex items-center"
     >
       {/* Full-bleed parallax real image */}
       <motion.div
@@ -233,7 +233,7 @@ export function HeroParallaxStage({
           opacity: contentOpacity,
           transformStyle: 'preserve-3d',
         }}
-        className="container-smh relative z-10 py-12 sm:py-16 lg:py-24 will-change-transform"
+        className="container-smh relative z-10 py-10 sm:py-12 lg:py-14 will-change-transform"
       >
         {children}
       </motion.div>

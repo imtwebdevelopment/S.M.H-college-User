@@ -19,7 +19,7 @@ export function AdmissionsPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src="/images/library.jpg"
           alt=""
@@ -43,7 +43,7 @@ export function AdmissionsPage() {
         </div>
       </section>
 
-      <section className="container-smh py-12 md:py-16">
+      <section className="container-smh py-8 md:py-12">
         <ScrollTilt3D tiltRange={7} yRange={20}>
           <div className="card-smh rounded-3xl p-6 md:p-8 shadow-elevated">
             <Stepper currentStep={2} highlightCurrent />

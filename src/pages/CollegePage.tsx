@@ -41,7 +41,7 @@ export function CollegePage() {
   return (
     <div className="overflow-x-clip">
       {/* Real photo hero banner with college accent */}
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src={COLLEGE_HERO_IMG[college.slug]}
           alt=""
@@ -107,7 +107,7 @@ export function CollegePage() {
         </div>
       </section>
 
-      <section className="container-smh py-12 md:py-16">
+      <section className="container-smh py-8 md:py-12">
         {/* Summary cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {courses.map((course, idx) => (

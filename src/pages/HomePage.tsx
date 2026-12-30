@@ -192,7 +192,7 @@ export function HomePage() {
         </div>
 
         {/* Desktop scroll cue */}
-        <div className="hidden lg:flex justify-center mt-10">
+        <div className="hidden lg:flex justify-center mt-6">
           <a
             href="#stats-strip"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-ui text-xs text-mint/80 hover:bg-white/12 hover:text-white transition-colors"
@@ -232,7 +232,7 @@ export function HomePage() {
         className="border-b border-line bg-white"
         aria-label="Institution highlights"
       >
-        <div className="container-smh py-7 sm:py-9">
+        <div className="container-smh py-5 sm:py-6">
           <div className="grid grid-cols-2 gap-y-6 gap-x-4 md:grid-cols-4 md:divide-x md:divide-line">
             {HOME_STATS.map((stat) => (
               <div key={stat.label} className="text-center md:px-4">
@@ -249,7 +249,7 @@ export function HomePage() {
       </section>
 
       {/* Four colleges grid with real photos + interactive 3D tilt */}
-      <section className="container-smh py-16 md:py-24" aria-labelledby="colleges-heading">
+      <section className="container-smh py-10 md:py-14" aria-labelledby="colleges-heading">
         <Reveal3D>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -272,7 +272,7 @@ export function HomePage() {
           </div>
         </Reveal3D>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {COLLEGES.map((college, idx) => (
             <Reveal3D key={college.slug} delay={idx * 0.08} rotateX={18}>
               <TiltCard3D maxTilt={7} className="group">
@@ -320,14 +320,14 @@ export function HomePage() {
       </section>
 
       {/* Interactive Course & Eligibility Finder */}
-      <section className="container-smh pb-16 md:pb-24">
+      <section className="container-smh pb-10 md:pb-14">
         <Reveal3D rotateX={10}>
           <CourseFinder />
         </Reveal3D>
       </section>
 
       {/* Scroll-driven 3D Five-step admission strip */}
-      <section className="relative overflow-hidden border-y border-line bg-white py-16 md:py-24">
+      <section className="relative overflow-hidden border-y border-line bg-white py-10 md:py-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-mint/60 blur-3xl"
@@ -344,8 +344,8 @@ export function HomePage() {
             </div>
           </Reveal3D>
 
-          <ScrollTilt3D tiltRange={9} yRange={20} className="mx-auto mt-10 max-w-4xl">
-            <div className="rounded-3xl border border-line bg-off-white/80 p-4 sm:p-6 md:p-10 shadow-elevated backdrop-blur-sm">
+          <ScrollTilt3D tiltRange={9} yRange={20} className="mx-auto mt-7 max-w-6xl">
+            <div className="rounded-3xl border border-line bg-off-white/80 p-4 sm:p-6 md:p-8 shadow-elevated backdrop-blur-sm">
               <Stepper currentStep={2} highlightCurrent />
               <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
                 <Link to="/apply" className="btn-primary px-6">
@@ -361,7 +361,7 @@ export function HomePage() {
       </section>
 
       {/* Welcome & Why study with us — 3D scroll showcase */}
-      <section className="container-smh py-16 md:py-24">
+      <section className="container-smh py-10 md:py-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <Reveal3D>
@@ -422,7 +422,7 @@ export function HomePage() {
         </div>
 
         {/* Highlight cards with real photography + 3D hover tilt */}
-        <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-12 md:mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
           {HOME_HIGHLIGHTS.map((item, idx) => {
             const Icon = HIGHLIGHT_ICONS[idx]
             return (
@@ -458,12 +458,12 @@ export function HomePage() {
         </div>
 
         {/* Interactive 3D Campus & Lab Spotlight */}
-        <Reveal3D className="mt-20" rotateX={10}>
+        <Reveal3D className="mt-12 md:mt-14" rotateX={10}>
           <CampusSpotlight />
         </Reveal3D>
 
         {/* Three care pillars + draft student/parent voices */}
-        <div className="mt-20 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-12 md:mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
           {CARE_PILLARS.map((pillar, idx) => (
             <Reveal3D key={pillar.title} delay={idx * 0.07}>
               <div className="card-smh h-full p-6 shadow-sm">
@@ -477,7 +477,7 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="mt-20">
+        <div className="mt-12 md:mt-14">
           <Reveal3D>
             <div className="text-center max-w-2xl mx-auto">
               <span className="mx-auto mb-3 block h-1 w-12 rounded-full bg-amber" aria-hidden="true" />
@@ -509,9 +509,9 @@ export function HomePage() {
       </section>
 
       {/* Closing 3D scroll banner */}
-      <section className="container-smh pb-20">
+      <section className="container-smh pb-10 md:pb-14">
         <Reveal3D rotateX={12}>
-          <div className="relative overflow-hidden rounded-3xl bg-deep-teal px-6 py-12 text-center text-white shadow-elevated md:px-14 md:py-16">
+          <div className="relative overflow-hidden rounded-3xl bg-deep-teal px-6 py-10 text-center text-white shadow-elevated md:px-12 md:py-12">
             <img
               src="/images/library.jpg"
               alt=""

@@ -72,7 +72,7 @@ export function PublicLayout() {
 
       {/* Sticky white header (p. 3) */}
       <header className="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
-        <div className="container-smh flex h-[64px] sm:h-[72px] items-center justify-between gap-2.5 sm:gap-4">
+        <div className="container-smh flex h-[64px] items-center justify-between gap-2.5 sm:gap-4">
           <Link to="/" aria-label="SMH Group of Institutions Home" className="min-w-0 shrink">
             <Logo />
           </Link>
@@ -207,7 +207,7 @@ export function PublicLayout() {
 
       {/* Deep teal footer */}
       <footer className="no-print bg-deep-teal text-mint">
-        <div className="container-smh py-12 md:py-16">
+        <div className="container-smh py-10 md:py-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-4">
               <Logo inverted />

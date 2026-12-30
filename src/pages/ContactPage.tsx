@@ -41,7 +41,7 @@ export function ContactPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src="/images/hero-campus.jpg"
           alt=""
@@ -58,7 +58,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="container-smh py-12 md:py-16">
+      <section className="container-smh py-8 md:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal3D>

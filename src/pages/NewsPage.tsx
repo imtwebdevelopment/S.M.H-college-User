@@ -25,7 +25,7 @@ export function NewsPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src="/images/library.jpg"
           alt=""
@@ -41,7 +41,7 @@ export function NewsPage() {
         </div>
       </section>
 
-      <section className="container-smh py-10 md:py-16">
+      <section className="container-smh py-8 md:py-12">
         <div className="card-smh p-5 shadow-sm flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             {(['all', 'News', 'Events'] as const).map((tab) => (

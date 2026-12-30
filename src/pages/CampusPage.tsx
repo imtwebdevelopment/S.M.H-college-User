@@ -13,7 +13,7 @@ export function CampusPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src="/images/campus-hostel.jpg"
           alt=""
@@ -30,7 +30,7 @@ export function CampusPage() {
         </div>
       </section>
 
-      <section className="container-smh py-10 md:py-16">
+      <section className="container-smh py-8 md:py-12">
         <div className="mb-8 rounded-xl border border-amber/40 bg-warning-bg px-5 py-3.5 text-[15px] text-warning">
           [Keep only the facilities that exist. Replace illustrative visuals with approved campus
           photos and consent before launch.]

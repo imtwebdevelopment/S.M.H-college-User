@@ -303,7 +303,7 @@
 
 .container-smh {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 16px;
@@ -312,8 +312,15 @@
 
 @media (min-width: 768px) {
   .container-smh {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-smh {
+    padding-left: 36px;
+    padding-right: 36px;
   }
 }
 

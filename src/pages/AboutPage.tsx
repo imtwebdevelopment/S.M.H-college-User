@@ -19,7 +19,7 @@ export function AboutPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative overflow-hidden bg-deep-teal py-14 text-white md:py-20">
+      <section className="relative overflow-hidden bg-deep-teal py-10 text-white md:py-12">
         <img
           src="/images/hero-campus.jpg"
           alt=""
@@ -36,7 +36,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="container-smh py-14 md:py-20">
+      <section className="container-smh py-10 md:py-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
             <Reveal3D>
@@ -71,7 +71,7 @@ export function AboutPage() {
         </div>
 
         {/* Vision and mission */}
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 md:mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           <Reveal3D delay={0.05}>
             <TiltCard3D maxTilt={5}>
               <div className="card-smh h-full p-7 md:p-9 shadow-sm">
@@ -101,7 +101,7 @@ export function AboutPage() {
         </div>
 
         {/* Values */}
-        <div className="mt-16">
+        <div className="mt-10 md:mt-12">
           <Reveal3D>
             <h2>Our values</h2>
           </Reveal3D>
@@ -128,7 +128,7 @@ export function AboutPage() {
         </div>
 
         {/* Chairman's message */}
-        <div className="mt-16">
+        <div className="mt-10 md:mt-12">
           <Reveal3D rotateX={10}>
             <div className="card-smh overflow-hidden p-6 md:p-10 shadow-elevated">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
