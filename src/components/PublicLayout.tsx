@@ -70,21 +70,28 @@ export function PublicLayout() {
         </div>
       )}
 
-      {/* Sticky white header (p. 3) */}
+      {/* Sticky white header */}
       <header className="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
-        <div className="container-smh flex h-[64px] items-center justify-between gap-2.5 sm:gap-4">
-          <Link to="/" aria-label="SMH Group of Institutions Home" className="min-w-0 shrink">
+        <div className="container-smh flex h-[64px] items-center justify-between gap-3 xl:gap-6">
+          <Link
+            to="/"
+            aria-label="SMH Group of Institutions Home"
+            className="shrink-0"
+          >
             <Logo />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex shrink-0 items-center gap-0.5 xl:gap-1"
+          >
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 font-ui text-[14px] font-medium transition-colors ${
+                  `shrink-0 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 font-ui text-[13.5px] xl:text-[14px] font-medium transition-colors ${
                     isActive
                       ? 'bg-mint text-deep-teal'
                       : 'text-ink/85 hover:bg-mint-soft hover:text-deep-teal'
@@ -96,23 +103,23 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search site (Ctrl+K)"
               title="Search (Ctrl+K)"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-deep-teal hover:bg-mint-soft transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line text-deep-teal hover:bg-mint-soft transition-colors cursor-pointer"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
             <Link
               to={isAuthenticated ? '/dashboard' : '/login'}
-              className="rounded-lg px-3 py-2 font-ui text-[14px] font-medium text-teal hover:bg-mint-soft transition-colors"
+              className="shrink-0 whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 font-ui text-[13.5px] xl:text-[14px] font-medium text-teal hover:bg-mint-soft transition-colors"
             >
               {isAuthenticated ? 'Dashboard' : 'Log in'}
             </Link>
-            <Link to="/apply" className="btn-primary">
+            <Link to="/apply" className="btn-primary shrink-0 whitespace-nowrap px-4 xl:px-5">
               Apply now
             </Link>
           </div>
@@ -332,7 +339,9 @@ export function PublicLayout() {
                 Applicant portal
               </Link>
               <span>·</span>
-              <span>Confirm approvals &amp; campus address before enrolment</span>
+              <Link to="/contact" className="hover:text-white">
+                Admissions desk
+              </Link>
             </p>
           </div>
         </div>

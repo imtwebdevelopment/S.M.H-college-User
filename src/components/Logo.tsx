@@ -12,12 +12,12 @@ export function Logo({ inverted = false, label, size = 'md' }: LogoProps) {
       ? 'h-12 w-12 sm:h-14 sm:w-14'
       : size === 'sm'
         ? 'h-9 w-9'
-        : 'h-9 w-9 sm:h-11 sm:w-11'
+        : 'h-9 w-9 sm:h-10 sm:w-10'
 
   const isDefaultBrand = !label
 
   return (
-    <span className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5 select-none">
+    <span className="inline-flex shrink-0 items-center gap-2 sm:gap-2.5 select-none whitespace-nowrap">
       <span
         className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 shadow-sm ${
           inverted ? 'ring-1 ring-white/25' : 'ring-1 ring-line'
@@ -29,23 +29,23 @@ export function Logo({ inverted = false, label, size = 'md' }: LogoProps) {
           className="h-full w-full object-contain"
         />
       </span>
-      <span className="flex min-w-0 flex-col leading-none">
+      <span className="flex shrink-0 flex-col leading-none">
         <span
-          className={`truncate font-serif text-[15px] sm:text-[17px] font-bold tracking-tight ${
+          className={`font-serif text-[15px] xl:text-[17px] font-bold tracking-tight whitespace-nowrap ${
             inverted ? 'text-white' : 'text-deep-teal'
           }`}
         >
           {isDefaultBrand ? (
             <>
-              <span className="sm:hidden">SMH Institutions</span>
-              <span className="hidden sm:inline">{SITE.brandName}</span>
+              <span className="xl:hidden">SMH Colleges</span>
+              <span className="hidden xl:inline">{SITE.brandName}</span>
             </>
           ) : (
             label
           )}
         </span>
         <span
-          className={`mt-1 truncate font-ui text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.12em] ${
+          className={`mt-1 font-ui text-[9px] xl:text-[10px] font-medium uppercase tracking-[0.1em] xl:tracking-[0.12em] whitespace-nowrap ${
             inverted ? 'text-amber' : 'text-muted'
           }`}
         >

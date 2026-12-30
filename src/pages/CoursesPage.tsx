@@ -121,7 +121,7 @@ export function CoursesPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Try BPT, Anatomy, Nursing, lab..."
-                  className="form-field pl-10"
+                  className="form-field pl-11"
                 />
               </div>
             </div>

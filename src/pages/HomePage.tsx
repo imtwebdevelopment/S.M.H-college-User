@@ -477,35 +477,34 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="mt-12 md:mt-14">
-          <Reveal3D>
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="mx-auto mb-3 block h-1 w-12 rounded-full bg-amber" aria-hidden="true" />
-              <h2 className="text-[28px] md:text-[34px]">Voices from our community</h2>
-              <p className="mt-1.5 text-sm text-muted">
-                Preview layout — replace with approved student and parent quotes before launch.
-              </p>
+        {TESTIMONIALS.length > 0 && (
+          <div className="mt-12 md:mt-14">
+            <Reveal3D>
+              <div className="text-center max-w-2xl mx-auto">
+                <span className="mx-auto mb-3 block h-1 w-12 rounded-full bg-amber" aria-hidden="true" />
+                <h2 className="text-[28px] md:text-[34px]">Voices from our community</h2>
+              </div>
+            </Reveal3D>
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {TESTIMONIALS.map((t, idx) => (
+                <Reveal3D key={t.role} delay={idx * 0.08}>
+                  <TiltCard3D maxTilt={5}>
+                    <figure className="card-smh flex h-full flex-col p-6 md:p-7 shadow-sm">
+                      <Quote className="h-7 w-7 text-amber/80" aria-hidden="true" />
+                      <blockquote className="mt-3 flex-1 font-serif text-[17px] leading-relaxed text-deep-teal italic">
+                        {t.quote}
+                      </blockquote>
+                      <figcaption className="mt-5 border-t border-line pt-4">
+                        <p className="font-ui text-sm font-semibold text-deep-teal">{t.name}</p>
+                        <p className="text-xs text-muted">{t.role}</p>
+                      </figcaption>
+                    </figure>
+                  </TiltCard3D>
+                </Reveal3D>
+              ))}
             </div>
-          </Reveal3D>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t, idx) => (
-              <Reveal3D key={t.role} delay={idx * 0.08}>
-                <TiltCard3D maxTilt={5}>
-                  <figure className="card-smh flex h-full flex-col p-6 md:p-7 shadow-sm">
-                    <Quote className="h-7 w-7 text-amber/80" aria-hidden="true" />
-                    <blockquote className="mt-3 flex-1 font-serif text-[17px] leading-relaxed text-deep-teal italic">
-                      {t.quote}
-                    </blockquote>
-                    <figcaption className="mt-5 border-t border-line pt-4">
-                      <p className="font-ui text-sm font-semibold text-deep-teal">{t.name}</p>
-                      <p className="text-xs text-muted">{t.role}</p>
-                    </figcaption>
-                  </figure>
-                </TiltCard3D>
-              </Reveal3D>
-            ))}
           </div>
-        </div>
+        )}
       </section>
 
       {/* Closing 3D scroll banner */}

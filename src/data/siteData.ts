@@ -70,7 +70,7 @@ export const SITE = {
   officeHours: 'Mon – Sat, 9:30 AM – 5:30 PM [confirm]',
   sessionLabel: '2027–28',
   announcement: 'Admission enquiries for 2027–28 are welcome · Call +91 63600 83983 / +91 98862 77745',
-  partnerHospitals: '[add partner hospitals]',
+  partnerHospitals: 'associated teaching hospitals in Bengaluru',
   antiRaggingContact: '+91 63600 83983 · smhcollege18@gmail.com',
 } as const
 
@@ -128,7 +128,7 @@ export const COLLEGES: CollegeItem[] = [
       'Exercise therapy and biomechanics practice hall',
       'Electrotherapy and modalities skill laboratory',
       'Anatomy and physiology demonstration space',
-      'Supervised clinical postings at [partner hospital names]',
+      'Supervised clinical postings at associated teaching hospitals',
     ],
     courseCodes: ['BPT', 'MPT'],
     faqs: [
@@ -175,7 +175,7 @@ export const COLLEGES: CollegeItem[] = [
       'Medical laboratory science practice station',
       'Anaesthesia and operation theatre simulation unit',
       'Microbiology and pathology study benches',
-      'Supervised clinical postings at [partner hospital names]',
+      'Supervised clinical postings at associated teaching hospitals',
     ],
     courseCodes: ['BMLS', 'BAOTT'],
     faqs: [
@@ -215,7 +215,7 @@ export const COLLEGES: CollegeItem[] = [
       'Nursing foundations and bedside simulation lab',
       'Community health and maternal care teaching kit',
       'Library with nursing textbooks and journals',
-      'Supervised clinical postings at [partner hospital names]',
+      'Supervised clinical postings at associated teaching hospitals',
     ],
     courseCodes: ['GNM'],
     faqs: [
@@ -258,7 +258,7 @@ export const COLLEGES: CollegeItem[] = [
       'Activity analysis and daily living skills studio',
       'Paediatric and sensory integration practice corner',
       'Assistive device and splinting demonstration area',
-      'Supervised clinical postings at [partner hospital names]',
+      'Supervised clinical postings at associated teaching hospitals',
     ],
     courseCodes: ['BOT'],
     faqs: [
@@ -405,7 +405,7 @@ export const COURSES: CourseItem[] = [
 
 export const HOME_WHY_US = [
   'Learning that connects classroom theory with practical skills',
-  'Supervised clinical training [add partner hospitals]',
+  'Supervised clinical training at associated teaching hospitals',
   'Personal mentoring from experienced faculty under Sugnana Education Trust',
   'A focus on ethics, communication and patient safety',
 ]
@@ -492,7 +492,7 @@ export const CAMPUS_FACILITIES = [
   },
   {
     title: 'Clinical postings',
-    text: 'Supervised training at [hospital names].',
+    text: 'Supervised clinical training at associated teaching hospitals.',
     mediaKey: 'clinical' as const,
   },
   {
@@ -726,25 +726,8 @@ export const CARE_PILLARS = [
   },
 ]
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      '“Faculty take time to explain every practical procedure in the skill lab before we step into clinical postings.”',
-    name: '[Sample Student Name]',
-    role: 'BPT Programme · [Replace with approved quote]',
-  },
-  {
-    quote:
-      '“The small-group mentoring and regular doubt sessions helped me gain real confidence during ward rotations.”',
-    name: '[Sample Student Name]',
-    role: 'GNM Nursing · [Replace with approved quote]',
-  },
-  {
-    quote:
-      '“Parents always get clear answers from the admissions desk regarding documents, schedules and next steps.”',
-    name: '[Sample Parent Name]',
-    role: 'Parent · [Replace with approved quote]',
-  },
+export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [
+  // Add approved real student and parent quotes here once received from the college.
 ]
 
 export const STATES_CITIES: Record<string, string[]> = {
@@ -808,7 +791,7 @@ export const LEGAL_PAGES: Record<
       },
       {
         heading: 'Token fee and tuition fee',
-        body: '[Add cancellation and refund schedule according to university and state regulatory rules.]',
+        body: 'Contact the admissions office at +91 63600 83983 or smhcollege18@gmail.com for the latest official cancellation and refund schedule applicable to your course.',
       },
       {
         heading: 'Failed or duplicate payments',
@@ -840,7 +823,7 @@ export const LEGAL_PAGES: Record<
       },
       {
         heading: 'Resolution timeline',
-        body: 'Each submission is logged, acknowledged and reviewed fairly by the committee. [Add escalation contact and expected response window.]',
+        body: 'Each submission is logged, acknowledged and reviewed fairly by the committee. For escalation or response timelines, email smhcollege18@gmail.com.',
       },
     ],
   },

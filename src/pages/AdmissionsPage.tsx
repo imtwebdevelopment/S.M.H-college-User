@@ -79,7 +79,7 @@ export function AdmissionsPage() {
                   <CalendarDays className="h-4 w-4 text-teal" aria-hidden="true" />
                   Dates and fees
                 </div>
-                <p className="mt-1 text-sm text-muted">[add confirmed schedule]</p>
+                <p className="mt-1 text-sm text-muted">Session schedule &amp; fees</p>
               </a>
             </div>
           </div>

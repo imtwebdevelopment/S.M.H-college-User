@@ -175,7 +175,8 @@
   }
 }
 
-/* Reusable component classes matching p. 3 specs */
+/* Reusable component classes inside @layer components so Tailwind utilities (pl-10, pr-12, p-*, rounded-*) override cleanly */
+@layer components {
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -322,6 +323,7 @@
     padding-left: 36px;
     padding-right: 36px;
   }
+}
 }
 
 @media print {
